@@ -32,7 +32,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
     renderer = afx`
         <Neos.Presentation:Background
             background="blue-light"
-            class="flex w-full items-center justify-center py-5 text-neutral-80 shadow-[inset_0_0_15px_5px_rgba(0,0,0,0.2)] lg:py-15"
+            class="flex w-full items-center justify-center py-6 text-neutral-80 shadow-[inset_0_0_15px_5px_rgba(0,0,0,0.2)] md:py-8 lg:py-16"
         >
             <Neos.NeosConIo:Component.TicketSalesDisruptor.Inner
                 title={props.title}
@@ -106,43 +106,56 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
 
     renderer = afx`
         <div
-            class={props.fixed ? 'mx-auto flex w-full max-w-[900px] items-center gap-10 px-5' : 'mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-5 lg:flex-row lg:gap-10'}
+            class={['mx-auto flex w-full px-4', props.fixed && props.ticketSales ? 'max-w-[900px]' : 'max-w-[1200px]', props.fixed ? 'items-center gap-10' : 'flex-col gap-6 lg:flex-row lg:gap-10']}
             data-component="disruptor"
         >
             <div class={['min-w-0', props.fixed ? 'flex-1' : 'lg:flex-2']} @if={!props.fixed || !props.ticketSales}>
                 <h2 class="display-lead mt-0 text-neutral-80" @if.hasTitle={props.title}>{props.title}</h2>
                 <p @if.hasText={props.text}>{props.text}</p>
             </div>
-            <div class={['min-w-0', props.fixed ? 'flex flex-1 flex-row items-center gap-10' : 'lg:flex-3']} @if.hasTicketSales={props.ticketSales}>
+            <div class={['min-w-0 flex gap-4', props.fixed ? 'flex-1 items-center' : 'lg:flex-3 flex-col']} @if.hasTicketSales={props.ticketSales}>
                 <strong class="shrink-0">{props.salesBarTitle}</strong>
-                <div class={['relative w-full border-3 border-white bg-white text-[1.1rem]', props.fixed ? null : 'mt-2.5']}>
-                    <div
-                        class={['relative z-10 flex items-center justify-end pr-2.5', props.fixed ? 'h-9.5' : 'h-10']}
-                        style={"width:"+ private.percentageSold  +"%"}
-                    >
-                        <div class={['absolute top-0 left-0 h-full bg-yellow', props.fixed ? 'w-full' : 'w-full motion-safe:w-0 motion-safe:animate-grow']}></div>
-                        <span class="relative z-1 text-right leading-none" @if={props.sold}>{private.i18n.id('ticketSalesDisruptor.sold').value('sold').arguments([props.sold]).translate()}</span>
+                <div class='flex gap-6 w-full'>
+                    <div class='grow-1'>
+                        <div class={['relative w-full border-3 border-white bg-white text-[1.1rem]']}>
+                            <div
+                                class={['relative z-10 flex items-center justify-end pr-2.5', props.fixed ? 'h-9.5' : 'h-10']}
+                                style={"width:"+ private.percentageSold  +"%"}
+                            >
+                                <div class={['absolute top-0 left-0 h-full bg-yellow', props.fixed ? 'w-full' : 'w-full motion-safe:w-0 motion-safe:animate-grow']}></div>
+                                <span class="relative z-1 text-right leading-none" @if={props.sold}>{private.i18n.id('ticketSalesDisruptor.sold').value('sold').arguments([props.sold]).translate()}</span>
+                            </div>
+                            <div
+                                class="absolute top-0 left-0 h-full border-r-2 border-yellow"
+                                style={"width:"+ private.goalPercentage  +"%"}
+                                @if={props.stretchGoal > 0}
+                            ></div>
+                            <div
+                                class="absolute top-0 right-0 z-5 flex h-full items-center justify-center pr-2.5"
+                                @if={props.stretchGoal > 0 && props.goal > 0}
+                            >
+                                {private.i18n.id('ticketSalesDisruptor.goal').value('goal').arguments([props.stretchGoal]).translate()}
+                            </div>
+                        </div>
+                        <div class="relative w-full flex justify-end text-[1.1rem]" @if={!props.fixed}>
+                            <span class="relative w-auto -mr-2 whitespace-nowrap text-neutral-80" style={"right:" +  (100 - (private.goalPercentage))  + "%"}>
+                                {props.goal > 0 ? 'minimum ' + props.goal : ''}
+                                <i class="fas fa-star ml-1.25" aria-hidden="true"></i>
+                            </span>
+                        </div>
                     </div>
-                    <div
-                        class="absolute top-0 left-0 h-full border-r-2 border-yellow"
-                        style={"width:"+ private.goalPercentage  +"%"}
-                        @if={props.stretchGoal > 0}
-                    ></div>
-                    <div
-                        class="absolute top-0 right-0 z-5 flex h-full items-center justify-center pr-2.5"
-                        @if={props.stretchGoal > 0 && props.goal > 0}
-                    >
-                        {private.i18n.id('ticketSalesDisruptor.goal').value('goal').arguments([props.stretchGoal]).translate()}
+                    <div class={['shrink-0']}>
+                        <Neos.Presentation:Button
+                            href={props.link}
+                            content={props.buttonLabel}
+                            openInNewTab={true}
+                            class="h-[46px] items-center py-0!"
+                            variant="purple"
+                        />
                     </div>
-                </div>
-                <div class="relative w-full text-[1.1rem]" @if={!props.fixed}>
-                    <span class="absolute -mr-2 whitespace-nowrap text-neutral-80" style={"right:" +  (100 - (private.goalPercentage))  + "%"}>
-                        {props.goal > 0 ? 'minimum ' + props.goal : ''}
-                        <i class="fas fa-star ml-1.25" aria-hidden="true"></i>
-                    </span>
                 </div>
             </div>
-            <div class={['shrink-0', props.fixed ? null : 'self-center max-lg:mt-7.5 lg:self-end']}>
+            <div class={['shrink-0', props.fixed ? null : 'self-center lg:mt-7.5 lg:self-end']} @if.noTicketSales={!props.ticketSales}>
                 <Neos.Presentation:Button
                     href={props.link}
                     content={props.buttonLabel}
