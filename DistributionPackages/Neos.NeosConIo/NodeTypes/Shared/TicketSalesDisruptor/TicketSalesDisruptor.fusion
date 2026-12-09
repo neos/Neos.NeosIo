@@ -106,14 +106,14 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
 
     renderer = afx`
         <div
-            class={props.fixed ? 'mx-auto grid w-full max-w-[900px] grid-cols-[1fr_auto] gap-10 px-5 text-center' : 'mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-5 px-5 lg:grid-cols-[2fr_3fr_auto] lg:gap-10'}
+            class={props.fixed ? 'mx-auto flex w-full max-w-[900px] items-center gap-10 px-5' : 'mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-5 lg:flex-row lg:gap-10'}
             data-component="disruptor"
         >
-            <div @if={!props.fixed}>
+            <div class={['min-w-0', props.fixed ? 'flex-1' : 'lg:flex-2']} @if={!props.fixed || !props.ticketSales}>
                 <h2 class="display-lead mt-0 text-neutral-80" @if.hasTitle={props.title}>{props.title}</h2>
                 <p @if.hasText={props.text}>{props.text}</p>
             </div>
-            <div class={props.fixed ? 'flex flex-row items-center gap-10' : null} @if.hasTicketSales={props.ticketSales}>
+            <div class={['min-w-0', props.fixed ? 'flex flex-1 flex-row items-center gap-10' : 'lg:flex-3']} @if.hasTicketSales={props.ticketSales}>
                 <strong class="shrink-0">{props.salesBarTitle}</strong>
                 <div class={['relative w-full border-3 border-white bg-white text-[1.1rem]', props.fixed ? null : 'mt-2.5']}>
                     <div
@@ -142,7 +142,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
                     </span>
                 </div>
             </div>
-            <div class={['shrink-0 self-end', props.fixed ? null : 'max-lg:mt-7.5 max-lg:justify-self-center']}>
+            <div class={['shrink-0', props.fixed ? null : 'self-center max-lg:mt-7.5 lg:self-end']}>
                 <Neos.Presentation:Button
                     href={props.link}
                     content={props.buttonLabel}
