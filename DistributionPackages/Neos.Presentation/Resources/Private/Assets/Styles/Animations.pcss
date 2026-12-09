@@ -33,6 +33,16 @@
 
 @theme {
   --animate-infinite-scroll: infinite-scroll 20s linear infinite;
+  --animate-grow: grow 1.5s ease-out 500ms forwards;
+
+  @keyframes grow {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
 
   @keyframes infinite-scroll {
     from {

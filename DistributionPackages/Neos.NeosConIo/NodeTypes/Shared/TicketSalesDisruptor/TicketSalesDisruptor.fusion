@@ -28,7 +28,10 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
     // The fixed one is only visible when the user scrolls down.
     // To avoid content jumping when scrolling the normal one stays always visible.
     renderer = afx`
-        <Neos.Presentation:Background background="blue-light" class="ticket-sales-disruptor">
+        <Neos.Presentation:Background
+            background="blue-light"
+            class="flex w-full items-center justify-center py-5 text-neutral-80 shadow-[inset_0_0_15px_5px_rgba(0,0,0,0.2)] lg:py-15"
+        >
             <Neos.NeosConIo:Component.TicketSalesDisruptor.Inner
                 title={props.title}
                 text={props.text}
@@ -42,11 +45,12 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
         </Neos.Presentation:Background>
         <Neos.Presentation:Background
             background="blue-light"
-            class="ticket-sales-disruptor__fixed"
+            class="fixed top-[72px] left-0 z-250 hidden w-full items-center justify-center py-4 text-neutral-80"
             attributes.data-component="ScrollClassToggler"
-            attributes.data-scrollClasses='{"245":{"className": "ticket-sales-disruptor__fixed--visible","removeOnScrollDecrease": false}}'
+            attributes.data-scrollClasses='{"245":{"className": "lg:flex","removeOnScrollDecrease": false}}'
         >
             <Neos.NeosConIo:Component.TicketSalesDisruptor.Inner
+                fixed={true}
                 title={props.title}
                 text={props.text}
                 salesBarTitle={props.salesBarTitle}
@@ -61,6 +65,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
 }
 
 prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.Fusion:Component) {
+    fixed = false
     title = ''
     text = ''
     salesBarTitle = ''
@@ -74,6 +79,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
 
     @propTypes {
         @strict = true
+        fixed = ${PropTypes.boolean}
         title = ${PropTypes.string}
         text = ${PropTypes.string}
         salesBarTitle = ${PropTypes.string}
@@ -93,38 +99,41 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
     }
 
     renderer = afx`
-        <div class="ticket-sales-disruptor__inner">
-            <div class="ticket-sales-disruptor__text">
-                <h2 class={"display-lead"}>{props.title}</h2>
+        <div class={props.fixed ? 'mx-auto grid w-full max-w-[900px] grid-cols-[1fr_auto] gap-10 px-5 text-center' : 'mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-5 px-5 lg:grid-cols-[2fr_3fr_auto] lg:gap-10'}>
+            <div @if={!props.fixed}>
+                <h2 class="display-lead mt-0 text-neutral-80">{props.title}</h2>
                 <p>{props.text}</p>
             </div>
-            <div class="ticket-sales-disruptor__sales">
-                <strong>{props.salesBarTitle}</strong>
-                <div class="ticket-sales-disruptor__sales-bar">
-                    <div class="ticket-sales-disruptor__sales-bar__sold" style={"width:"+ private.percentageSold  +"%"}>
-                        <div class="ticket-sales-disruptor__sales-bar__bar"></div>
-                        <span @if={props.sold}>{private.i18n.id('ticketSalesDisruptor.sold').value('sold').arguments([props.sold]).translate()}</span>
+            <div class={props.fixed ? 'flex flex-row items-center gap-10' : null}>
+                <strong class="shrink-0">{props.salesBarTitle}</strong>
+                <div class={['relative w-full border-3 border-white bg-white text-[1.1rem]', props.fixed ? null : 'mt-2.5']}>
+                    <div
+                        class={['relative z-10 flex items-center justify-end pr-2.5', props.fixed ? 'h-9.5' : 'h-10']}
+                        style={"width:"+ private.percentageSold  +"%"}
+                    >
+                        <div class={['absolute top-0 left-0 h-full bg-yellow', props.fixed ? 'w-full' : 'w-full motion-safe:w-0 motion-safe:animate-grow']}></div>
+                        <span class="relative z-1 text-right leading-none" @if={props.sold}>{private.i18n.id('ticketSalesDisruptor.sold').value('sold').arguments([props.sold]).translate()}</span>
                     </div>
                     <div
-                        class="ticket-sales-disruptor__sales-bar__minimum-goal"
+                        class="absolute top-0 left-0 h-full border-r-2 border-yellow"
                         style={"width:"+ private.goalPercentage  +"%"}
                         @if={props.stretchGoal > 0}
                     ></div>
                     <div
-                        class="ticket-sales-disruptor__sales-bar__goal"
+                        class="absolute top-0 right-0 z-5 flex h-full items-center justify-center pr-2.5"
                         @if={props.stretchGoal > 0 && props.goal > 0}
                     >
                         {private.i18n.id('ticketSalesDisruptor.goal').value('goal').arguments([props.stretchGoal]).translate()}
                     </div>
                 </div>
-                <div class="ticket-sales-disruptor__minimum-goal">
-                    <span style={"right:" +  (100 - (private.goalPercentage))  + "%"}>
+                <div class="relative w-full text-[1.1rem]" @if={!props.fixed}>
+                    <span class="absolute -mr-2 whitespace-nowrap text-neutral-80" style={"right:" +  (100 - (private.goalPercentage))  + "%"}>
                         {props.goal > 0 ? 'minimum ' + props.goal : ''}
-                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star ml-1.25" aria-hidden="true"></i>
                     </span>
                 </div>
             </div>
-            <div class="ticket-sales-disruptor__call-to-action">
+            <div class={['shrink-0 self-end', props.fixed ? null : 'max-lg:mt-7.5 max-lg:justify-self-center']}>
                 <Neos.Presentation:Button
                     href={props.link}
                     content={props.buttonLabel}
