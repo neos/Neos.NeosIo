@@ -115,7 +115,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
             </div>
             <div class={['min-w-0 flex gap-4', props.fixed ? 'flex-1 items-center' : 'lg:flex-3 flex-col']} @if.hasTicketSales={props.ticketSales}>
                 <strong class="shrink-0">{props.salesBarTitle}</strong>
-                <div class='flex gap-6 w-full'>
+                <div class='flex gap-4 w-full flex-col md:gap-6 md:flex-row'>
                     <div class='grow-1'>
                         <div class={['relative w-full border-3 border-white bg-white text-[1.1rem]']}>
                             <div
@@ -144,7 +144,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
                             </span>
                         </div>
                     </div>
-                    <div class={['shrink-0']}>
+                    <div class={['shrink-0 mx-auto md:mx-0']}>
                         <Neos.Presentation:Button
                             href={props.link}
                             content={props.buttonLabel}
