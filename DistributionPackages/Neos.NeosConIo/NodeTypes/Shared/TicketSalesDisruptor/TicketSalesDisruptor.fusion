@@ -1,6 +1,7 @@
 prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion:Component) {
     title = ''
     text = ''
+    ticketSales = false
     salesBarTitle = ''
 
     buttonLabel = ''
@@ -14,6 +15,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
         @strict = true
         title = ${PropTypes.string}
         text = ${PropTypes.string}
+        ticketSales = ${PropTypes.boolean}
         salesBarTitle = ${PropTypes.string}
 
         buttonLabel = ${PropTypes.string}
@@ -35,6 +37,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
             <Neos.NeosConIo:Component.TicketSalesDisruptor.Inner
                 title={props.title}
                 text={props.text}
+                ticketSales={props.ticketSales}
                 salesBarTitle={props.salesBarTitle}
                 buttonLabel={props.buttonLabel}
                 link={props.link}
@@ -53,6 +56,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor) < prototype(Neos.Fusion
                 fixed={true}
                 title={props.title}
                 text={props.text}
+                ticketSales={props.ticketSales}
                 salesBarTitle={props.salesBarTitle}
                 buttonLabel={props.buttonLabel}
                 link={props.link}
@@ -68,6 +72,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
     fixed = false
     title = ''
     text = ''
+    ticketSales = false
     salesBarTitle = ''
 
     buttonLabel = ''
@@ -82,6 +87,7 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
         fixed = ${PropTypes.boolean}
         title = ${PropTypes.string}
         text = ${PropTypes.string}
+        ticketSales = ${PropTypes.boolean}
         salesBarTitle = ${PropTypes.string}
 
         buttonLabel = ${PropTypes.string}
@@ -99,12 +105,15 @@ prototype(Neos.NeosConIo:Component.TicketSalesDisruptor.Inner) < prototype(Neos.
     }
 
     renderer = afx`
-        <div class={props.fixed ? 'mx-auto grid w-full max-w-[900px] grid-cols-[1fr_auto] gap-10 px-5 text-center' : 'mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-5 px-5 lg:grid-cols-[2fr_3fr_auto] lg:gap-10'}>
+        <div
+            class={props.fixed ? 'mx-auto grid w-full max-w-[900px] grid-cols-[1fr_auto] gap-10 px-5 text-center' : 'mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-5 px-5 lg:grid-cols-[2fr_3fr_auto] lg:gap-10'}
+            data-component="disruptor"
+        >
             <div @if={!props.fixed}>
-                <h2 class="display-lead mt-0 text-neutral-80">{props.title}</h2>
-                <p>{props.text}</p>
+                <h2 class="display-lead mt-0 text-neutral-80" @if.hasTitle={props.title}>{props.title}</h2>
+                <p @if.hasText={props.text}>{props.text}</p>
             </div>
-            <div class={props.fixed ? 'flex flex-row items-center gap-10' : null}>
+            <div class={props.fixed ? 'flex flex-row items-center gap-10' : null} @if.hasTicketSales={props.ticketSales}>
                 <strong class="shrink-0">{props.salesBarTitle}</strong>
                 <div class={['relative w-full border-3 border-white bg-white text-[1.1rem]', props.fixed ? null : 'mt-2.5']}>
                     <div

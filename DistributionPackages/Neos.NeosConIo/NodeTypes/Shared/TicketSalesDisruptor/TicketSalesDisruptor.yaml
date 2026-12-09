@@ -53,6 +53,13 @@
               ol: true
               ul: true
               a: true
+    ticketSales:
+      type: boolean
+      ui:
+        label: Ticket Sales
+        reloadIfChanged: true
+        inspector:
+          group: content
 
     salesBarTitle:
       type: string
@@ -67,14 +74,14 @@
       type: string
       defaultValue: 'Buy ticket'
       ui:
-        label: 'Ticket Button Label'
+        label: 'CTA Label'
         reloadIfChanged: true
         inspector:
           position: 300
           group: content
     link:
       ui:
-        label: 'Ticket Link'
+        label: 'CTA Link'
         inspector:
           group: content
           editorOptions:
@@ -89,6 +96,7 @@
         reloadIfChanged: true
         inspector:
           group: content
+          hidden: 'ClientEval: !node.properties.ticketSales'
 
     goal:
       type: integer
@@ -99,6 +107,7 @@
         reloadIfChanged: true
         inspector:
           group: content
+          hidden: 'ClientEval: !node.properties.ticketSales'
 
     stretchGoal:
       type: integer
@@ -109,3 +118,4 @@
         reloadIfChanged: true
         inspector:
           group: content
+          hidden: 'ClientEval: !node.properties.ticketSales'
