@@ -1,0 +1,38 @@
+name: Composer update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: composer-update
+
+jobs:
+  update:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+
+      - run: composer update --no-install --no-interaction --no-progress
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/composer-update
+          commit-message: "TASK: Update composer dependencies"
+          title: "Update composer dependencies"
+          body: "Triggered by @${{ github.triggering_actor }}"
+          add-paths: |
+            composer.json
+            composer.lock
+          delete-branch: true
